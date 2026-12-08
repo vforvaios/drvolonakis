@@ -8,7 +8,7 @@ import {
   Clock3,
 } from "lucide-react";
 
-import "./ServiceDetails.scss";
+// import "./ServiceDetails.scss";
 
 const serviceDetails = {
   "large-joint-surgery": {

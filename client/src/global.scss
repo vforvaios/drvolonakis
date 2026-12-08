@@ -1,13 +1,16 @@
 @use "../src/styles/table.scss" as *;
 @use "../src/styles/loader.scss" as *;
 @use "../src/styles/login.scss" as *;
+@use "../src/styles/AllPages.scss" as *;
+@use "../src/styles/Header.scss" as *;
+@use "../src/styles/Footer.scss" as *;
 
 :root {
   --color-background: #f8fafc;
   --color-surface: #ffffff;
   --color-surface-secondary: #eef4fa;
 
-  --color-foreground: #172b45;
+  --color-foreground: #64758b;
   --color-muted: #64758b;
   --color-subtle: #94a9bf;
   --color-subtle-2: #d5e3f1;
@@ -25,6 +28,7 @@
 * {
   box-sizing: border-box;
   line-height: 1.8;
+  color: var(--color-foreground);
 }
 
 html {
@@ -36,12 +40,12 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background: var(--color-background);
-  color: var(--color-foreground);
   font-family: "Noto Sans", sans-serif;
 }
 
 a {
   color: inherit;
+  text-decoration: none;
 }
 
 button {

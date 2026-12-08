@@ -36,26 +36,21 @@ const Header = () => {
   return (
     <>
       {/* Header */}
-      <header className="home-header">
-        <div className="home-header__inner">
-          <Link to="/" className="home-logo">
-            <span className="home-logo__name">Δρ. Βολωνάκης</span>
-            <span className="home-logo__subtitle">Ορθοπεδικός Χειρουργός</span>
+      <header className="header">
+        <div className="header__inner">
+          <Link to="/" className="logo">
+            <span className="logo__name">Δρ. Βολωνάκης</span>
+            <span className="logo__subtitle">Ορθοπεδικός Χειρουργός</span>
           </Link>
 
           {/* Desktop navigation */}
-          <nav className="home-nav" aria-label="Κύρια πλοήγηση">
+          <nav className="nav" aria-label="Κύρια πλοήγηση">
             {navigation.map((item) => (
               <Link key={item.href} to={item.href}>
                 {item.label}
               </Link>
             ))}
           </nav>
-
-          {/* Desktop CTA */}
-          <Link to="/contact" className="button button--primary header-cta">
-            Κλείστε Ραντεβού
-          </Link>
 
           {/* Mobile menu trigger */}
           <button
@@ -89,9 +84,9 @@ const Header = () => {
         aria-hidden={!isMenuOpen}
       >
         <div className="mobile-menu__header">
-          <Link to="/" className="home-logo" onClick={closeMenu}>
-            <span className="home-logo__name">Δρ. Βολωνάκης</span>
-            <span className="home-logo__subtitle">Ορθοπεδικός Χειρουργός</span>
+          <Link to="/" className="logo" onClick={closeMenu}>
+            <span className="logo__name">Δρ. Βολωνάκης</span>
+            <span className="logo__subtitle">Ορθοπεδικός Χειρουργός</span>
           </Link>
 
           <button
@@ -114,8 +109,6 @@ const Header = () => {
         </div>
 
         <nav className="mobile-menu__nav">
-          <span className="mobile-menu__label">Μενού</span>
-
           {navigation.map((item) => (
             <Link
               key={item.href}
@@ -127,20 +120,6 @@ const Header = () => {
               <span aria-hidden="true">→</span>
             </Link>
           ))}
-
-          <div className="mobile-menu__cta">
-            <p>Για πληροφορίες και προγραμματισμό ραντεβού.</p>
-
-            <Link
-              to="/contact"
-              className="button button--primary"
-              onClick={closeMenu}
-              tabIndex={isMenuOpen ? 0 : -1}
-            >
-              Κλείστε Ραντεβού
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
         </nav>
 
         <div className="mobile-menu__footer">

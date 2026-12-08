@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import "./Home.scss";
 import { services } from "@/constants";
 
 export default function Home() {
@@ -23,15 +22,15 @@ export default function Home() {
         <meta property="og:type" content="website" />
       </Helmet>
 
-      <main className="home">
+      <div className="home">
         {/* Hero */}
-        <section className="hero">
+        <section className="hero section container page-enter">
           <div className="hero__decoration" />
 
-          <div className="container hero__inner">
+          <div className="hero__inner">
             <div className="hero__content">
               <div className="eyebrow">
-                <span />Η δική σας ορθοπεδική φροντίδα
+                <span />Η ΔΙΚΗ ΣΑΣ ΟΡΘΟΠΕΔΙΚΗ ΦΡΟΝΤΙΔΑ
               </div>
 
               <h1>
@@ -46,7 +45,7 @@ export default function Home() {
                 βελτιώσουν την καθημερινότητά σας.
               </p>
 
-              <div className="hero__actions">
+              <div className="actions">
                 <Link
                   to="/services"
                   className="button button--primary button--large"
@@ -98,18 +97,20 @@ export default function Home() {
         </section>
 
         {/* Introduction */}
-        <section className="introduction">
-          <div className="container introduction__inner">
-            <div>
-              <span className="section-label">Καλώς ήρθατε</span>
-
+        <section className="section container meet-the-doctor">
+          <div className="eyebrow">
+            <span />
+            ΚΑΛΩΣ ΗΡΘΑΤΕ
+          </div>
+          <div className="flex">
+            <div className="flex50">
               <h2>
                 Βάλτε την υγεία του μυοσκελετικού σας συστήματος σε
                 προτεραιότητα.
               </h2>
             </div>
 
-            <div className="introduction__content">
+            <div className="flex-50">
               <p>
                 Οι δικές σας ανάγκες είναι μοναδικές. Ενημερωθείτε σωστά,
                 κατανοήστε την κατάστασή σας και ανακαλύψτε τις θεραπευτικές
@@ -125,15 +126,13 @@ export default function Home() {
         </section>
 
         {/* Services */}
-        <section className="services">
-          <div className="container">
+        <section className="section container">
+          <div className="eyebrow">
+            <span />
+            ΙΑΤΡΙΚΕΣ ΥΠΗΡΕΣΙΕΣ
+          </div>
+          <div>
             <div className="services__header">
-              <div>
-                <span className="section-label">Ιατρικές Υπηρεσίες</span>
-
-                <h2>Βρείτε τη φροντίδα που χρειάζεστε.</h2>
-              </div>
-
               <Link to="/services" className="text-link">
                 Ανακαλύψτε όλες τις υπηρεσίες →
               </Link>
@@ -165,30 +164,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        {/* Appointment CTA */}
-        <section className="appointment">
-          <div className="container appointment__inner">
-            <div>
-              <span className="section-label section-label--light">
-                Επικοινωνία
-              </span>
-
-              <h2>Κάντε το πρώτο βήμα για τη φροντίδα της υγείας σας.</h2>
-
-              <p>
-                Έχετε απορίες ή χρειάζεστε περισσότερες πληροφορίες;
-                Επικοινωνήστε για να προγραμματίσετε το ραντεβού σας.
-              </p>
-            </div>
-
-            <Link to="/contact" className="button button--light button--large">
-              Επικοινωνήστε μαζί μας
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </section>
-      </main>
+      </div>
     </>
   );
 }

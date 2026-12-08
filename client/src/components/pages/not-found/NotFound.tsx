@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import "./NotFound.scss";
+// import "./NotFound.scss";
 
 export default function NotFound() {
   return (

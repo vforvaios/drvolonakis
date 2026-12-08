@@ -10,7 +10,6 @@ import ScrollToTop from "./components/utils/ScrollToTop";
 import AdminHome from "./components/AdminHome";
 import Login from "./components/Login";
 import Register from "./components/Register";
-import Contact from "./components/pages/contact/Contact";
 import Biography from "./components/pages/biography/Biography";
 import Services from "./components/pages/services/Services";
 import NotFound from "./components/pages/not-found/NotFound";
@@ -29,10 +28,8 @@ const App = () => {
           <Routes>
             <Route element={<AppLayout />}>
               <Route index element={<Home />} />
-              <Route path="/contact" element={<Contact />} />
               <Route path="/biography" element={<Biography />} />
               <Route path="/services" element={<Services />} />
-              <Route path="/contact" element={<Contact />} />
 
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />

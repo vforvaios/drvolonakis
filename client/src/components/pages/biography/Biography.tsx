@@ -1,5 +1,4 @@
 import { Helmet } from "react-helmet-async";
-import "./Biography.scss";
 
 const Biography = () => {
   return (
@@ -12,26 +11,30 @@ const Biography = () => {
         />
       </Helmet>
 
-      <main className="biography">
-        <section className="biography__hero">
-          <div className="container">
-            <span className="biography__eyebrow">ΤΟ ΒΙΟΓΡΑΦΙΚΟ ΜΟΥ</span>
+      <div className="page-enter">
+        <section className="hero section container">
+          <div>
+            <div className="eyebrow">
+              <span />
+              ΤΟ ΒΙΟΓΡΑΦΙΚΟ ΜΟΥ
+            </div>
 
             <h1>
               Εμμανουήλ Ι.
               <span>Βολωνάκης</span>
             </h1>
 
-            <p className="biography__specialty">
+            <p className="flex column bold">
               Ορθοπεδικός Χειρουργός
               <span>Παιδορθοπεδικός</span>
             </p>
 
-            <div className="biography__divider" />
+            <div className="section-divider" />
 
             <div className="biography__education">
               <div className="biography__education-item">
                 <span className="biography__index">01</span>
+
                 <div>
                   <h2>Ιατρική Εκπαίδευση</h2>
                   <p>Απόφοιτος Ιατρικής Αθηνών (ΕΚΠΑ)</p>
@@ -40,6 +43,7 @@ const Biography = () => {
 
               <div className="biography__education-item">
                 <span className="biography__index">02</span>
+
                 <div>
                   <h2>Μετεκπαίδευση</h2>
                   <p>
@@ -52,12 +56,16 @@ const Biography = () => {
           </div>
         </section>
 
-        <section className="biography__philosophy">
-          <div className="container">
-            <span className="biography__eyebrow">Η ΙΑΤΡΙΚΗ ΜΟΥ ΦΙΛΟΣΟΦΙΑ</span>
+        <section className="section container">
+          <div>
+            <div className="eyebrow">
+              <span />Η ΙΑΤΡΙΚΗ ΜΟΥ ΦΙΛΟΣΟΦΙΑ
+            </div>
 
             <div className="biography__quote">
-              <span className="biography__quote-mark">“</span>
+              <span className="biography__quote-mark" aria-hidden="true">
+                “
+              </span>
 
               <blockquote>
                 Η ορθοπεδική επιστήμη υπηρετεί την ποιότητα της ζωής σας σε κάθε
@@ -67,6 +75,10 @@ const Biography = () => {
                 τεκμηριωμένη φροντίδα, βασισμένη σε διεθνή πρωτόκολλα
                 (Evidence-Based Medicine).
               </blockquote>
+
+              <span className="biography__quote-mark" aria-hidden="true">
+                “
+              </span>
             </div>
 
             <p className="biography__closing">
@@ -75,7 +87,7 @@ const Biography = () => {
             </p>
           </div>
         </section>
-      </main>
+      </div>
     </>
   );
 };
