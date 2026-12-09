@@ -55,7 +55,7 @@ const ServiceDetails = () => {
 
   if (!service) {
     return (
-      <main className="service-details service-details--not-found">
+      <div className="service-details service-details--not-found">
         <div className="container">
           <h1>Η υπηρεσία δεν βρέθηκε</h1>
           <Link to="/services" className="service-details__back">
@@ -63,7 +63,7 @@ const ServiceDetails = () => {
             Όλες οι υπηρεσίες
           </Link>
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -74,18 +74,14 @@ const ServiceDetails = () => {
         <meta name="description" content={service.description} />
       </Helmet>
 
-      <main className="service-details">
-        <section className="service-details__hero">
-          <div className="container">
-            <Link to="/services" className="service-details__back">
-              <ArrowLeft size={17} />
-              Όλες οι υπηρεσίες
-            </Link>
-
-            <div className="service-details__hero-content">
-              <span className="service-details__eyebrow">
+      <div className="page-enter">
+        <section className="hero container section">
+          <div>
+            <div>
+              <div className="eyebrow">
+                <span />
                 ΟΡΘΟΠΕΔΙΚΗ ΦΡΟΝΤΙΔΑ
-              </span>
+              </div>
 
               <h1>
                 {service.title}
@@ -96,19 +92,14 @@ const ServiceDetails = () => {
 
               <p className="service-details__intro">{service.description}</p>
             </div>
-
-            <span className="service-details__hero-index">ORTHOPEDIC CARE</span>
           </div>
         </section>
 
-        <section className="service-details__approach">
-          <div className="container">
+        <section className="section container">
+          <div className="">
             <div className="service-details__section-heading">
-              <div>
-                <span className="service-details__eyebrow">
-                  Η ΠΡΟΣΕΓΓΙΣΗ ΜΑΣ
-                </span>
-                <h2>Η χειρουργική μας προσέγγιση</h2>
+              <div className="eyebrow">
+                <span />Η ΠΡΟΣΕΓΓΙΣΗ ΜΑΣ
               </div>
 
               <p>
@@ -117,7 +108,7 @@ const ServiceDetails = () => {
               </p>
             </div>
 
-            <div className="service-details__cards">
+            <div className="flex details-grid">
               {service.approach.map((item) => {
                 const Icon = item.icon;
 
@@ -146,27 +137,7 @@ const ServiceDetails = () => {
             </div>
           </div>
         </section>
-
-        <section className="service-details__cta">
-          <div className="container">
-            <div className="service-details__cta-content">
-              <span className="service-details__eyebrow">ΕΠΙΚΟΙΝΩΝΙΑ</span>
-
-              <h2>Ενημερωθείτε για τις θεραπευτικές επιλογές σας.</h2>
-
-              <p>
-                Επικοινωνήστε με το ιατρείο για να συζητήσετε τις ανάγκες σας
-                και να προγραμματίσετε το ραντεβού σας.
-              </p>
-
-              <Link to="/contact" className="service-details__cta-button">
-                Κλείστε ραντεβού
-                <ArrowUpRight size={18} />
-              </Link>
-            </div>
-          </div>
-        </section>
-      </main>
+      </div>
     </>
   );
 };

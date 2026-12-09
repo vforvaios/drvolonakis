@@ -407,10 +407,21 @@ h3 {
   }
 }
 
+.details-grid {
+  gap: 24px;
+}
+
 .services-page__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+}
+
+.service-details__card {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  flex-wrap: wrap;
 }
 
 @media (max-width: 768px) {
@@ -418,6 +429,10 @@ h3 {
     font-size: 18px;
     margin-left: 0;
     margin-right: 0;
+  }
+
+  .details-grid {
+    flex-direction: column;
   }
 
   .biography__closing {

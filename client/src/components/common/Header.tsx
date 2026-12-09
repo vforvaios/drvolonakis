@@ -6,7 +6,6 @@ const Header = () => {
     { label: "Αρχική", href: "/" },
     { label: "Υπηρεσίες", href: "/services" },
     { label: "Βιογραφικό", href: "/biography" },
-    { label: "Επικοινωνία", href: "/contact" },
   ];
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
