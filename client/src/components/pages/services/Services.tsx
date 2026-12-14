@@ -1,7 +1,5 @@
-import { useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-// import "./Services.scss";
 import { services } from "@/constants";
 
 export default function Services() {

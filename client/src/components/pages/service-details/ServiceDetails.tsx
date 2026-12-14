@@ -1,14 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  Activity,
-  Crosshair,
-  Clock3,
-} from "lucide-react";
-
-// import "./ServiceDetails.scss";
+import { ArrowLeft, Activity, Crosshair, Clock3 } from "lucide-react";
 
 const serviceDetails = {
   "large-joint-surgery": {
