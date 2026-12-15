@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { Link, useNavigate } from "react-router";
-import { Eye, EyeOff } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { Eye, EyeOff, ArrowLeft, ShieldCheck } from "lucide-react";
+
 import { loginUser } from "@/services/login";
 import { useAuth } from "@/context/AuthContext";
 
@@ -21,7 +22,7 @@ const Login = () => {
     },
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     mutation.mutate({
@@ -31,70 +32,128 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#080808] flex items-center justify-center px-5">
-      <div className="w-full max-w-md">
-        <form
-          onSubmit={handleSubmit}
-          className="bg-white rounded-2xl p-7 shadow-xl"
-        >
-          <h2 className="text-2xl font-bold text-[#080808] mb-6">Σύνδεση</h2>
+    <div className="admin-login">
+      <section className="admin-login__brand">
+        <div className="admin-login__brand-content">
+          <Link to="/" className="admin-login__brand-logo">
+            <span className="admin-login__brand-monogram">Β</span>
+            <span>
+              <strong>Δρ. Βολωνάκης</strong>
+              <small>Ορθοπεδικός Χειρουργός</small>
+            </span>
+          </Link>
 
-          <div className="mb-5">
-            <label className="block text-sm font-semibold mb-2">Email</label>
+          <div className="admin-login__brand-message">
+            <span className="admin-login__eyebrow">ADMINISTRATION PORTAL</span>
 
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@example.com"
-              required
-              className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-[#c6371a]"
-            />
-          </div>
+            <h1>
+              Η φροντίδα
+              <br />
+              ξεκινά από
+              <br />
+              <span>τη λεπτομέρεια.</span>
+            </h1>
 
-          <div className="mb-6">
-            <label className="block text-sm font-semibold mb-2">Password</label>
-
-            <div className="relative">
-              <input
-                type={showPassword ? "text" : "password"}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                required
-                className="w-full border border-gray-300 rounded-xl px-4 py-3 pr-12 outline-none focus:border-[#c6371a]"
-              />
-
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500"
-              >
-                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-              </button>
-            </div>
-          </div>
-
-          {mutation.isError && (
-            <p className="text-red-600 text-sm mb-4">
-              {String(mutation.error)}
+            <p>
+              Διαχειριστείτε το περιεχόμενο και τις πληροφορίες του ιατρείου σας
+              μέσα από ένα ασφαλές περιβάλλον.
             </p>
-          )}
+          </div>
 
-          <button
-            type="submit"
-            disabled={mutation.isPending}
-            className="w-full bg-[#c6371a] hover:bg-[#a92e17] text-white font-bold py-3 rounded-xl transition-colors disabled:opacity-60"
-          >
-            {mutation.isPending ? "Σύνδεση..." : "ΣΥΝΔΕΣΗ"}
-          </button>
-          <Link to="/register">Register</Link>
-        </form>
+          <div className="admin-login__brand-footer">
+            <ShieldCheck size={18} />
+            <span>Ασφαλής πρόσβαση διαχείρισης</span>
+          </div>
+        </div>
 
-        <p className="text-gray-500 text-center text-xs mt-8">
-          Guitar Songs Admin
-        </p>
-      </div>
+        <div className="admin-login__decoration" aria-hidden="true">
+          <div className="admin-login__decoration-circle" />
+          <div className="admin-login__decoration-line" />
+        </div>
+      </section>
+
+      <section className="admin-login__form-section">
+        <div className="admin-login__form-wrapper">
+          <Link to="/" className="admin-login__back">
+            <ArrowLeft size={16} />
+            Επιστροφή στην ιστοσελίδα
+          </Link>
+
+          <div className="admin-login__form-heading">
+            <span className="admin-login__eyebrow">ΚΑΛΩΣ ΗΡΘΑΤΕ</span>
+
+            <h2>Σύνδεση διαχειριστή</h2>
+
+            <p>
+              Συνδεθείτε στον λογαριασμό σας για να αποκτήσετε πρόσβαση στο
+              περιβάλλον διαχείρισης.
+            </p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="admin-login__form">
+            <div className="admin-login__field">
+              <label htmlFor="email">Διεύθυνση email</label>
+
+              <input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="name@example.com"
+                autoComplete="username"
+                required
+              />
+            </div>
+
+            <div className="admin-login__field">
+              <label htmlFor="password">Κωδικός πρόσβασης</label>
+
+              <div className="admin-login__password-wrapper">
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Εισάγετε τον κωδικό σας"
+                  autoComplete="current-password"
+                  required
+                />
+
+                <button
+                  type="button"
+                  className="admin-login__password-toggle"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={
+                    showPassword ? "Απόκρυψη κωδικού" : "Εμφάνιση κωδικού"
+                  }
+                >
+                  {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                </button>
+              </div>
+            </div>
+
+            {mutation.isError && (
+              <div className="admin-login__error" role="alert">
+                Δεν ήταν δυνατή η σύνδεση. Ελέγξτε το email και τον κωδικό
+                πρόσβασής σας και δοκιμάστε ξανά.
+              </div>
+            )}
+
+            <button
+              type="submit"
+              className="admin-login__submit"
+              disabled={mutation.isPending}
+            >
+              {mutation.isPending ? "Γίνεται σύνδεση..." : "Σύνδεση"}
+            </button>
+          </form>
+
+          <p className="admin-login__security-note">
+            <ShieldCheck size={15} />Η πρόσβαση επιτρέπεται μόνο σε
+            εξουσιοδοτημένους χρήστες.
+          </p>
+        </div>
+      </section>
     </div>
   );
 };
