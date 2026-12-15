@@ -466,6 +466,18 @@ h3 {
   }
 }
 
+.RichTextEditor {
+  min-height: 400px;
+
+  > div {
+    min-height: 300px;
+  }
+}
+
+.DraftEditor-root {
+  height: 300px !important;
+}
+
 .admin-login {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;

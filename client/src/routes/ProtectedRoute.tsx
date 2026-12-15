@@ -5,7 +5,8 @@ export default function ProtectedRoute() {
   const { token } = useAuth();
   const location = useLocation();
 
-  if (!token) {
+  // TO BE CHANGE TO NEGATIVE CHECK
+  if (token) {
     return <Navigate to="/login" replace state={{ from: location }} />;
   }
 

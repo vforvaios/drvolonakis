@@ -1,70 +1,64 @@
-import { useNavigate } from "react-router";
-import { UserPlus, Users, Music, Search } from "lucide-react";
+import RichTextEditor from "react-rte";
 
 import "../styles/AdminHome.scss";
+import { useState } from "react";
 
-const adminActions = [
-  {
-    title: "ΕΙΣΑΓΩΓΗ ΚΑΛΛΙΤΕΧΝΗ",
-    description: "Προσθήκη νέου καλλιτέχνη",
-    icon: UserPlus,
-    path: "/admin/addartist",
-  },
-  {
-    title: "ΕΥΡΕΣΗ ΚΑΛΛΙΤΕΧΝΗ",
-    description: "Αναζήτηση και επεξεργασία καλλιτεχνών",
-    icon: Users,
-    path: "/admin/artists",
-  },
-  {
-    title: "ΕΙΣΑΓΩΓΗ ΤΡΑΓΟΥΔΙΟΥ",
-    description: "Προσθήκη νέου τραγουδιού",
-    icon: Music,
-    path: "/admin/addsong",
-  },
-  {
-    title: "ΕΥΡΕΣΗ ΤΡΑΓΟΥΔΙΟΥ",
-    description: "Αναζήτηση και επεξεργασία τραγουδιών",
-    icon: Search,
-    path: "/admin/songs",
-  },
-];
+export default function AdminHome({ onChange }: any) {
+  // RICH TEXT EDITOR
+  const [valueShortDescription, setValueShortDescription] = useState(
+    RichTextEditor.createEmptyValue(),
+  );
 
-export default function AdminHome() {
-  const navigate = useNavigate();
+  const [valueLargeDescription, setValueLargeDescription] = useState(
+    RichTextEditor.createEmptyValue(),
+  );
+
+  const handleOnChangeShortDescription = (value: any) => {
+    setValueShortDescription(value);
+    if (onChange) {
+      onChange(value.toString("html"));
+    }
+  };
+
+  const handleOnChangeLargeDescription = (value: any) => {
+    setValueLargeDescription(value);
+    if (onChange) {
+      onChange(value.toString("html"));
+    }
+  };
 
   return (
     <div className="admin-home">
       <header className="admin-home__header">
         <h1>ADMIN PANEL</h1>
-        <p>Διαχείριση τραγουδιών και καλλιτεχνών</p>
       </header>
 
-      <main className="admin-home__content">
-        <div className="admin-home__grid">
-          {adminActions.map((action) => {
-            const Icon = action.icon;
-
-            return (
-              <button
-                key={action.path}
-                type="button"
-                className="admin-home__card"
-                onClick={() => navigate(action.path)}
-              >
-                <div className="admin-home__icon">
-                  <Icon size={30} />
-                </div>
-
-                <div className="admin-home__info">
-                  <h2>{action.title}</h2>
-                  <p>{action.description}</p>
-                </div>
-              </button>
-            );
-          })}
+      <section className="admin-home__content">
+        <div className="admin_form">
+          <div className="RichTextEditor" style={{ minHeight: "400px" }}>
+            <label>Service Short Description</label>
+            <RichTextEditor
+              value={valueShortDescription}
+              onChange={handleOnChangeShortDescription}
+            />
+          </div>
+          <div className="RichTextEditor" style={{ minHeight: "400px" }}>
+            <label>Service Large Description</label>
+            <RichTextEditor
+              value={valueLargeDescription}
+              onChange={handleOnChangeLargeDescription}
+            />
+          </div>
         </div>
-      </main>
+        <div>
+          <button
+            onClick={() => console.log("save service")}
+            className="button--light"
+          >
+            ΑΠΟΘΗΚΕΥΣΗ
+          </button>
+        </div>
+      </section>
     </div>
   );
 }
