@@ -25,21 +25,21 @@ app.use(
 // routes
 // const productsRoute = require("./routes/products");
 const loginRoute = require("./routes/login");
-const registerRoute = require("./routes/register");
-const categoriesRoute = require("./routes/categories");
-const songsRoute = require("./routes/songs");
-const songRoute = require("./routes/song");
-const artistsRoute = require("./routes/artists");
-const favoritesRoute = require("./routes/favorites");
+// const registerRoute = require("./routes/register");
+// const categoriesRoute = require("./routes/categories");
+// const songsRoute = require("./routes/songs");
+// const songRoute = require("./routes/song");
+const servicesRoute = require("./routes/services");
+// const favoritesRoute = require("./routes/favorites");
 
 // app.use("/api/products", productsRoute);
 app.use("/api/login", loginRoute);
-app.use("/api/register", registerRoute);
-app.use("/api/categories", categoriesRoute);
-app.use("/api/songs", songsRoute);
-app.use("/api/song", songRoute);
-app.use("/api/artists", artistsRoute);
-app.use("/api/favorites", favoritesRoute);
+// app.use("/api/register", registerRoute);
+// app.use("/api/categories", categoriesRoute);
+// app.use("/api/songs", songsRoute);
+// app.use("/api/song", songRoute);
+app.use("/api/services", servicesRoute);
+// app.use("/api/favorites", favoritesRoute);
 
 app.use(errorHandler);
 

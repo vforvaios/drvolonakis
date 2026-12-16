@@ -1,64 +1,49 @@
-import RichTextEditor from "react-rte";
+import { Link, useNavigate } from "react-router";
+import { UserPlus } from "lucide-react";
 
 import "../styles/AdminHome.scss";
-import { useState } from "react";
+import AdminHeader from "./admin/AdminHeader";
 
-export default function AdminHome({ onChange }: any) {
-  // RICH TEXT EDITOR
-  const [valueShortDescription, setValueShortDescription] = useState(
-    RichTextEditor.createEmptyValue(),
-  );
+const adminActions = [
+  {
+    title: "ΕΙΣΑΓΩΓΗ ΥΠΗΡΕΣΙΑΣ",
+    description: "Προσθήκη νέας υπηρεσίας",
+    icon: UserPlus,
+    path: "/admin/addservice",
+  },
+];
 
-  const [valueLargeDescription, setValueLargeDescription] = useState(
-    RichTextEditor.createEmptyValue(),
-  );
-
-  const handleOnChangeShortDescription = (value: any) => {
-    setValueShortDescription(value);
-    if (onChange) {
-      onChange(value.toString("html"));
-    }
-  };
-
-  const handleOnChangeLargeDescription = (value: any) => {
-    setValueLargeDescription(value);
-    if (onChange) {
-      onChange(value.toString("html"));
-    }
-  };
+export default function AdminHome() {
+  const navigate = useNavigate();
 
   return (
     <div className="admin-home">
-      <header className="admin-home__header">
-        <h1>ADMIN PANEL</h1>
-      </header>
+      <AdminHeader />
+      <main className="admin-home__content">
+        <div className="admin-home__grid">
+          {adminActions.map((action) => {
+            const Icon = action.icon;
 
-      <section className="admin-home__content">
-        <div className="admin_form">
-          <div className="RichTextEditor" style={{ minHeight: "400px" }}>
-            <label>Service Short Description</label>
-            <RichTextEditor
-              value={valueShortDescription}
-              onChange={handleOnChangeShortDescription}
-            />
-          </div>
-          <div className="RichTextEditor" style={{ minHeight: "400px" }}>
-            <label>Service Large Description</label>
-            <RichTextEditor
-              value={valueLargeDescription}
-              onChange={handleOnChangeLargeDescription}
-            />
-          </div>
+            return (
+              <button
+                key={action.path}
+                type="button"
+                className="admin-home__card"
+                onClick={() => navigate(action.path)}
+              >
+                <div className="admin-home__icon">
+                  <Icon size={30} />
+                </div>
+
+                <div className="admin-home__info">
+                  <h2>{action.title}</h2>
+                  <p>{action.description}</p>
+                </div>
+              </button>
+            );
+          })}
         </div>
-        <div>
-          <button
-            onClick={() => console.log("save service")}
-            className="button--light"
-          >
-            ΑΠΟΘΗΚΕΥΣΗ
-          </button>
-        </div>
-      </section>
+      </main>
     </div>
   );
 }
