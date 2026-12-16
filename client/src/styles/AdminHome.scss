@@ -5,7 +5,7 @@
 
   &__header {
     padding: 40px 24px;
-    background: #080808;
+    background: var(--color-dark-section);
     color: #fff;
     text-align: center;
 
@@ -49,12 +49,12 @@
     transition: all 0.2s ease;
 
     &:hover {
-      border-color: #c6371a;
+      border-color: var(--color-primary-hover);
       transform: translateY(-3px);
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 
       .admin-home__icon {
-        background: #c6371a;
+        background: var(--color-primary-hover);
         color: #fff;
       }
     }
