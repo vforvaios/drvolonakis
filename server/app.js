@@ -12,12 +12,11 @@ app.use(bodyParser.json());
 app.use(
   cors({
     origin: [
-      "https://guitarsongs.vercel.app",
+      "http://drvolonakis.vercel.app",
+      "https://drvolonakis.vercel.app",
       "http://localhost:5173",
-      "http://test-1.domain.gr:5173",
-      "http://test-2.domain.gr:5173",
-      "https://quickpage-orxo.vercel.app",
-      "http://quickpage-orxo.domain.gr:5173",
+      "http://drvolonakis.vercel.app:5173",
+      "https://drvolonakis.vercel.app:5173",
     ],
   }),
 );
