@@ -1,22 +1,22 @@
 const db = require("../services/db");
 
-// const getArtists = async (req, res, next) => {
-//   try {
-//     const { rows: artists } = await db.query(`
-//       SELECT DISTINCT
-//         a.id,
-//         a.name
-//       FROM artists a
-//       ORDER BY a.name;
-//     `);
+const getAdminServices = async (req, res, next) => {
+  try {
+    const { rows: services } = await db.query(`
+      SELECT DISTINCT
+        s.id,
+        s.short_description
+      FROM dr_services s
+      ORDER BY s.id;
+    `);
 
-//     res.status(200).json({
-//       artists,
-//     });
-//   } catch (error) {
-//     next(error);
-//   }
-// };
+    res.status(200).json({
+      services,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 
 // const getArtistsSongsById = async (req, res, next) => {
 //   try {
@@ -199,6 +199,7 @@ module.exports = {
   // getArtistsSongsById,
   // getArtistsByCategory,
   addService,
+  getAdminServices,
   // updateArtist,
   // deleteArtist,
 };

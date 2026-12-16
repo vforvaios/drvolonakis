@@ -4,8 +4,12 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { addService } from "@/services/services";
 import AdminHeader from "./AdminHeader";
+import { ArrowLeft } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export default function AddService({ onChange }: any) {
+  const navigate = useNavigate();
+
   const [slug, setSlug] = useState<string>("");
   // RICH TEXT EDITOR
   const [valueShortDescription, setValueShortDescription] = useState(
@@ -50,6 +54,14 @@ export default function AddService({ onChange }: any) {
       <AdminHeader />
 
       <section className="admin-home__content">
+        <button
+          type="button"
+          onClick={() => navigate("/admin")}
+          className="search-service__back"
+        >
+          <ArrowLeft size={20} />
+          Πίσω στο Admin
+        </button>
         <div className="admin_form">
           <div style={{ display: "flex", flexDirection: "row", gap: "12px" }}>
             <label>Service Slug</label>

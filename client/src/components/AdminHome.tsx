@@ -1,5 +1,5 @@
-import { Link, useNavigate } from "react-router";
-import { UserPlus } from "lucide-react";
+import { useNavigate } from "react-router";
+import { UserPlus, Search } from "lucide-react";
 
 import "../styles/AdminHome.scss";
 import AdminHeader from "./admin/AdminHeader";
@@ -10,6 +10,12 @@ const adminActions = [
     description: "Προσθήκη νέας υπηρεσίας",
     icon: UserPlus,
     path: "/admin/addservice",
+  },
+   {
+    title: "ΕΥΡΕΣΗ ΥΠΗΡΕΣΙΑΣ",
+    description: "Εύρεση υπηρεσίας",
+    icon: Search,
+    path: "/admin/searchservice",
   },
 ];
 

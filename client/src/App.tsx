@@ -15,6 +15,7 @@ import Services from "./components/pages/services/Services";
 import NotFound from "./components/pages/not-found/NotFound";
 import ServiceDetails from "./components/pages/service-details/ServiceDetails";
 import AddService from "./components/admin/AddService";
+import SearchService from "./components/admin/SearchService";
 
 const App = () => {
   const queryClient = new QueryClient();
@@ -42,6 +43,7 @@ const App = () => {
               <Route path="admin" element={<AdminLayout />}>
                 <Route index element={<AdminHome />} />
                 <Route path="addservice" element={<AddService />} />
+                <Route path="searchservice" element={<SearchService />} />
               </Route>
             </Route>
           </Routes>
