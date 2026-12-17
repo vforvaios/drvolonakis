@@ -19,5 +19,11 @@ const getAdminServices = () => {
     url: "api/services",
   });
 };
+const getServices = () => {
+  return makeRequest({
+    method: "GET",
+    url: "api/services/active",
+  });
+};
 
-export { addService, getAdminServices };
+export { addService, getAdminServices, getServices };

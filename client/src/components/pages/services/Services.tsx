@@ -1,8 +1,13 @@
+import { getServices } from "@/services/services";
+import { useQuery } from "@tanstack/react-query";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { services } from "@/constants";
 
 export default function Services() {
+  const { data: servicesData, isFetching: servicesIsFetching } = useQuery({
+    queryKey: ["active-services"],
+    queryFn: () => getServices(),
+  });
   return (
     <main className="services-page">
       <Helmet>
@@ -34,20 +39,18 @@ export default function Services() {
 
         <section className="section container">
           <div className="services-page__grid">
-            {services.map((service) => (
+            {servicesData?.services?.map((service: any) => (
               <Link
-                key={service.number}
+                key={service.slug}
                 to={service.href}
                 className="service-card"
               >
-                <span className="service-card__number">
-                  {service.number.padStart(2, "0")}
-                </span>
-
                 <div className="service-card__content">
-                  <h3>{service.title}</h3>
-
-                  <p>{service.description}</p>
+                  <div
+                    dangerouslySetInnerHTML={{
+                      __html: service.short_description,
+                    }}
+                  ></div>
 
                   <span className="service-card__link">
                     Μάθετε περισσότερα

@@ -18,6 +18,26 @@ const getAdminServices = async (req, res, next) => {
   }
 };
 
+const getServices = async (req, res, next) => {
+  try {
+    const { rows: services } = await db.query(`
+      SELECT DISTINCT
+        s.id,
+        s.short_description,
+        s.slug
+      FROM dr_services s
+      WHERE s.is_active=true 
+      ORDER BY s.id;
+    `);
+
+    res.status(200).json({
+      services,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 // const getArtistsSongsById = async (req, res, next) => {
 //   try {
 //     const { rows: artistSongs } = await db.query(
@@ -199,6 +219,7 @@ module.exports = {
   // getArtistsSongsById,
   // getArtistsByCategory,
   addService,
+  getServices,
   getAdminServices,
   // updateArtist,
   // deleteArtist,
