@@ -257,6 +257,20 @@ h3 {
     background: white;
   }
 }
+
+article {
+  width: 100%;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 // ========================================
 // SHARED BUTTONS
 // ========================================

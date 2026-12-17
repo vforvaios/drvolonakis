@@ -1,5 +1,6 @@
 import { getServices } from "@/services/services";
 import { useQuery } from "@tanstack/react-query";
+import { Loader, Loader2 } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 
@@ -38,28 +39,34 @@ export default function Services() {
         </section>
 
         <section className="section container">
-          <div className="services-page__grid">
-            {servicesData?.services?.map((service: any) => (
-              <Link
-                key={service.slug}
-                to={service.href}
-                className="service-card"
-              >
-                <div className="service-card__content">
-                  <div
-                    dangerouslySetInnerHTML={{
-                      __html: service.short_description,
-                    }}
-                  ></div>
+          {servicesIsFetching ? (
+            <div style={{ textAlign: "center", width: "100%" }}>
+              <Loader2 className="spinner" />
+            </div>
+          ) : (
+            <div className="services-page__grid">
+              {servicesData?.services?.map((service: any) => (
+                <Link
+                  key={service.slug}
+                  to={service.slug}
+                  className="service-card"
+                >
+                  <div className="service-card__content">
+                    <div
+                      dangerouslySetInnerHTML={{
+                        __html: service.short_description,
+                      }}
+                    />
 
-                  <span className="service-card__link">
-                    Μάθετε περισσότερα
-                    <span aria-hidden="true">→</span>
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
+                    <span className="service-card__link">
+                      Μάθετε περισσότερα
+                      <span aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
         </section>
       </div>
     </main>
