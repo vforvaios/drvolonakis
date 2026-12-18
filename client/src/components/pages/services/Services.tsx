@@ -1,6 +1,6 @@
 import { getServices } from "@/services/services";
 import { useQuery } from "@tanstack/react-query";
-import { Loader, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 
@@ -8,6 +8,7 @@ export default function Services() {
   const { data: servicesData, isFetching: servicesIsFetching } = useQuery({
     queryKey: ["active-services"],
     queryFn: () => getServices(),
+    refetchOnWindowFocus: false,
   });
   return (
     <main className="services-page">

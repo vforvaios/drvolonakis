@@ -7,6 +7,7 @@ const router = express.Router();
 
 router.get("/", Services.getAdminServices);
 router.get("/active", Services.getServices);
+router.get("/home", Services.getHomeServices);
 router.get("/:slug", Services.getServiceBySlug);
 router.post("/", Services.addService);
 // router.put("/:id", [verifyToken], Artists.updateArtist);

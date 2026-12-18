@@ -1,8 +1,15 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { services } from "@/constants";
+import { getHomeServices } from "@/services/services";
+import { useQuery } from "@tanstack/react-query";
+import { Loader2 } from "lucide-react";
 
 export default function Home() {
+  const { data: servicesData, isFetching: servicesIsFetching } = useQuery({
+    queryKey: ["active-services"],
+    queryFn: () => getHomeServices(),
+    refetchOnWindowFocus: false,
+  });
   return (
     <>
       <Helmet>
@@ -131,6 +138,7 @@ export default function Home() {
             <span />
             ΙΑΤΡΙΚΕΣ ΥΠΗΡΕΣΙΕΣ
           </div>
+
           <div>
             <div className="services__header">
               <Link to="/services" className="text-link">
@@ -138,30 +146,34 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="services__grid">
-              {services
-                .filter((service) => Number(service.number) < 4)
-                .map((service) => (
+            {servicesIsFetching ? (
+              <div style={{ textAlign: "center", width: "100%" }}>
+                <Loader2 className="spinner" />
+              </div>
+            ) : (
+              <div className="services__grid">
+                {servicesData?.services?.map((service: any) => (
                   <Link
-                    key={service.number}
-                    to={service.href}
+                    key={service.slug}
+                    to={service.slug}
                     className="service-card"
                   >
-                    <span className="service-card__number">
-                      {service.number}
-                    </span>
+                    <div className="service-card__content">
+                      <div
+                        dangerouslySetInnerHTML={{
+                          __html: service.short_description,
+                        }}
+                      />
 
-                    <h3>{service.title}</h3>
-
-                    <p>{service.description}</p>
-
-                    <span className="service-card__link">
-                      Μάθετε περισσότερα
-                      <span aria-hidden="true">→</span>
-                    </span>
+                      <span className="service-card__link">
+                        Μάθετε περισσότερα
+                        <span aria-hidden="true">→</span>
+                      </span>
+                    </div>
                   </Link>
                 ))}
-            </div>
+              </div>
+            )}
           </div>
         </section>
       </div>

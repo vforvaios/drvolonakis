@@ -38,6 +38,27 @@ const getServices = async (req, res, next) => {
   }
 };
 
+const getHomeServices = async (req, res, next) => {
+  try {
+    const { rows: services } = await db.query(`
+      SELECT 
+        s.id,
+        s.short_description,
+        s.slug
+      FROM dr_services s
+      WHERE s.is_active=true 
+      ORDER BY s.id
+      LIMIT 3;
+    `);
+
+    res.status(200).json({
+      services,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 const getServiceBySlug = async (req, res, next) => {
   try {
     const { slug } = req.params;
@@ -175,6 +196,7 @@ module.exports = {
   getServices,
   getAdminServices,
   getServiceBySlug,
+  getHomeServices,
   // updateArtist,
   // deleteArtist,
 };

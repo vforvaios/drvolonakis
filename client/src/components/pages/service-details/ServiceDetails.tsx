@@ -10,6 +10,7 @@ const ServiceDetails = () => {
   const { data: serviceDetailsData, isFetching } = useQuery({
     queryKey: ["service-details", slug],
     queryFn: () => getServiceDetailsBySlug(slug as any),
+    refetchOnWindowFocus: false,
   });
 
   if (!serviceDetailsData) {
