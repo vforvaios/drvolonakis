@@ -155,7 +155,7 @@ export default function Home() {
                 {servicesData?.services?.map((service: any) => (
                   <Link
                     key={service.slug}
-                    to={service.slug}
+                    to={`services/${service.slug}`}
                     className="service-card"
                   >
                     <div className="service-card__content">
