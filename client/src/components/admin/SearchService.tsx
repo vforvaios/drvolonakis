@@ -1,18 +1,58 @@
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
-import { ArrowLeft, Pencil, Loader2, Music, X, Plus } from "lucide-react";
-import { getAdminServices } from "@/services/services";
+import {
+  ArrowLeft,
+  Pencil,
+  Loader2,
+  Music,
+  X,
+  Plus,
+  Trash2,
+} from "lucide-react";
+import { getAdminServices, deleteService } from "@/services/services";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import "./SearchService.scss";
 import AdminHeader from "./AdminHeader";
 
 const SearchService = () => {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["admin_services"],
     queryFn: getAdminServices,
     refetchOnWindowFocus: false,
   });
+
+  const { mutate: deleteServiceMutate, isPending: isDeleting } = useMutation({
+    mutationFn: (id: number) => deleteService(id),
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["admin_services"],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: ["active-services"],
+      });
+
+      alert("Η υπηρεσία διαγράφηκε επιτυχώς!");
+    },
+
+    onError: (error) => {
+      alert(error.message || "Αποτυχία διαγραφής υπηρεσίας.");
+    },
+  });
+
+  const handleDelete = (id: number, slug: string) => {
+    const confirmed = window.confirm(
+      `Είσαι σίγουρος ότι θέλεις να διαγράψεις την υπηρεσία "${slug}";`,
+    );
+
+    if (confirmed) {
+      deleteServiceMutate(id);
+    }
+  };
 
   const services = data?.services ?? [];
 
@@ -98,12 +138,23 @@ const SearchService = () => {
                             <button
                               type="button"
                               onClick={() =>
-                                navigate(`/admin/services/${service.id}/edit`)
+                                navigate(`/admin/editservice/${service.id}`)
                               }
                               title="Επεξεργασία"
                               className="search-service__edit"
                             >
                               <Pencil size={18} />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleDelete(service.id, service.slug)
+                              }
+                              title="Διαγραφή"
+                              className="search-service__delete"
+                              disabled={isDeleting}
+                            >
+                              <Trash2 size={18} />
                             </button>
                           </div>
                         </td>

@@ -41,10 +41,43 @@ const getServiceDetailsBySlug = (slug: string) => {
   });
 };
 
+const getAdminServiceById = async (id: string) => {
+  return makeRequest({
+    method: "GET",
+    url: `api/services/admin/${id}`,
+  });
+};
+
+const updateService = async ({
+  id,
+  ...service
+}: {
+  id: string;
+  shortDescription: string;
+  largeDescription: string;
+  slug: string;
+}) => {
+  return makeRequest({
+    method: "PUT",
+    url: `api/services/${id}`,
+    body: JSON.stringify(service),
+  });
+};
+
+const deleteService = async (id: number) => {
+  return makeRequest({
+    method: "DELETE",
+    url: `api/services/${id}`,
+  });
+};
+
 export {
+  getAdminServiceById,
   addService,
   getAdminServices,
   getServiceDetailsBySlug,
   getServices,
   getHomeServices,
+  updateService,
+  deleteService,
 };
