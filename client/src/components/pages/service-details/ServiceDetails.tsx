@@ -13,7 +13,7 @@ const ServiceDetails = () => {
     refetchOnWindowFocus: false,
   });
 
-  if (!serviceDetailsData) {
+  if (!serviceDetailsData && !isFetching) {
     return (
       <div className="service-details service-details--not-found">
         <div className="container">
@@ -46,7 +46,7 @@ const ServiceDetails = () => {
               {/* <h1>
                 {service.title}
                 <span>{service.subtitle}</span>
-              </h1> */}
+                </h1> */}
 
               <div className="service-details__divider" />
               {isFetching ? (
@@ -67,8 +67,16 @@ const ServiceDetails = () => {
         </section>
 
         <section className="section container">
-          <div className="">
-            <div className="flex details-grid">
+          <div
+            className="flex service-with-image"
+            style={{ alignItems: "start", gap: "12px" }}
+          >
+            <img
+              width="100%"
+              src="https://sa1s3optim.patientpop.com/assets/images/provider/photos/2808911.jpeg"
+              style={{ maxWidth: "40%" }}
+            />
+            <div className="flex details-grid" style={{ flexGrow: 1 }}>
               <article>
                 {isFetching ? (
                   <div style={{ textAlign: "center", width: "100%" }}>

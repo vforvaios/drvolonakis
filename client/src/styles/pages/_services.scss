@@ -22,4 +22,13 @@
       gap: 0.875rem;
     }
   }
+
+  .service-with-image {
+    flex-direction: column;
+    align-items: center !important;
+
+    img {
+      max-width: 60% !important;
+    }
+  }
 }
