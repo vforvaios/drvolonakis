@@ -1,0 +1,11 @@
+.RichTextEditor {
+  min-height: 400px;
+
+  > div {
+    min-height: 300px;
+  }
+}
+
+.DraftEditor-root {
+  height: 300px !important;
+}

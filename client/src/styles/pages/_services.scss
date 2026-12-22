@@ -1,0 +1,25 @@
+.services-page {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.service-details {
+  &__card {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .services-page {
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 0.875rem;
+    }
+  }
+}

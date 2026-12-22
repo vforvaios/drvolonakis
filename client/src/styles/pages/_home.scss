@@ -1,0 +1,147 @@
+.hero {
+  h1 {
+    max-width: 50rem;
+    margin: 0.75rem 0;
+    color: var(--color-dark-section);
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+
+    span {
+      display: block;
+      margin-top: 0.625rem;
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+  }
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+.hero-visual {
+  position: relative;
+  display: flex;
+  min-height: 26rem;
+  align-items: center;
+  justify-content: center;
+
+  &__circle {
+    position: absolute;
+    border: 1px solid var(--color-subtle-2);
+    border-radius: 50%;
+
+    &--outer {
+      width: 22.5rem;
+      height: 22.5rem;
+    }
+
+    &--middle {
+      width: 18rem;
+      height: 18rem;
+    }
+
+    &--inner {
+      width: 13.75rem;
+      height: 13.75rem;
+      border: 0;
+      background: var(--color-surface-secondary);
+    }
+  }
+
+  &__center {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 11rem;
+    height: 11rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: var(--shadow-card);
+
+    svg {
+      width: 6rem;
+      height: 6rem;
+
+      path {
+        color: #fff;
+      }
+    }
+  }
+
+  &__info {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+
+    strong {
+      color: var(--color-dark-section);
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    span {
+      margin-top: 0.25rem;
+      color: var(--color-muted);
+      font-size: 0.875rem;
+    }
+
+    &--top {
+      top: 2rem;
+      right: 0;
+    }
+
+    &--bottom {
+      bottom: 2rem;
+      left: 0;
+    }
+  }
+}
+
+.services {
+  &__header {
+    padding-block: 0.75rem;
+    text-align: right;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.meet-the-doctor {
+  // Οι επιμέρους διατάξεις της ενότητας μπορούν να προστεθούν εδώ.
+}
+
+@media (max-width: 768px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    display: none;
+  }
+
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .meet-the-doctor .flex {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}

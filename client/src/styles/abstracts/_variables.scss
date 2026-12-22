@@ -1,0 +1,70 @@
+:root {
+  // Colors
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #eef4fa;
+
+  --color-foreground: #172b45;
+  --color-muted: #64758b;
+  --color-subtle: #94a9bf;
+  --color-subtle-2: #d5e3f1;
+
+  --color-primary: #2866a6;
+  --color-primary-hover: #1e5289;
+  --color-primary-light: #eaf2fa;
+  --color-accent: #3988c9;
+
+  --color-border: #e3eaf2;
+  --color-dark-section: #142f4d;
+
+  --color-success: #16845b;
+  --color-error: #b42318;
+  --color-error-background: #fef3f2;
+  --color-error-border: #fecdca;
+
+  // Typography
+  --font-family: "Noto Sans", sans-serif;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+
+  // Spacing
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+
+  // Layout
+  --container-width: 1200px;
+  --container-narrow: 900px;
+  --page-padding: clamp(1.25rem, 4vw, 3rem);
+
+  // Borders
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-full: 999px;
+
+  // Shadows
+  --shadow-card: 0 12px 40px rgba(23, 43, 69, 0.07);
+  --shadow-hover: 0 18px 45px rgba(23, 43, 69, 0.12);
+
+  // Transitions
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+}
+
+// Sass breakpoints
+$breakpoint-sm: 480px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;

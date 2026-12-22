@@ -1,3 +1,4 @@
+import "../../styles/Footer.scss";
 const Footer = () => {
   return (
     <footer className="home-footer">

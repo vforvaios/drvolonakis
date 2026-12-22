@@ -1,0 +1,41 @@
+.biography {
+  &__quote {
+    margin-block: 1rem;
+    font-size: 1.5rem;
+    font-style: italic;
+  }
+
+  &__closing {
+    font-weight: 700;
+    text-align: center;
+  }
+
+  &__index {
+    color: var(--color-dark-section);
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  &__education {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    h2 {
+      margin: 0;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .biography {
+    &__quote {
+      margin-inline: 0;
+      font-size: 1.125rem;
+    }
+
+    &__closing {
+      font-size: 0.75rem;
+    }
+  }
+}
